@@ -67,3 +67,25 @@ Keys are optional unless marked required.
 ## Other keys
 
 Any object can have keys starting with `x-` for an app's own data, like a trip's `"x-pouches": { "pinned": true }`. Apps and scripts that read a pouch ignore keys they don't know.
+
+## Shared trip
+
+Copy Link puts one trip in a link: `https://ritotanaka.com/pouches/trip#v1.` followed by the trip as compact JSON,
+compressed with raw DEFLATE and encoded as base64url without padding. The part after `#` never reaches a server.
+
+```json
+{ "format": "pouch-link", "version": 1, "name": "Lisbon", "month": "2026-06", "days": 4,
+  "sections": [{ "name": "Carry-on", "items": [{ "name": "Socks", "amount": 3 }, { "name": "Tripod", "used": false }] }] }
+```
+
+| Key | Type | Notes |
+|---|---|---|
+| `format` | string | required; `"pouch-link"` |
+| `version` | integer | required; `1` |
+| `name` | string | required, not blank |
+| `month` | string | required; `YYYY-MM`, the month the trip starts |
+| `days` | integer | required; ≥ 1 |
+| `sections` | array of [Section](#section) | required; only sections with items |
+
+Items are as above without `id` or `packed`, and `used` appears only as `false`. No exact dates: a shared list
+shouldn't say when someone's home is empty.
