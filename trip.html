@@ -43,8 +43,10 @@
 <main></main>
 <footer><p>Shared from <a href="./">Pouches</a>, a packing list app for iPhone.</p></footer>
 <script type="module">
-  // The list is in the link after "#v1.": FORMAT.md › Shared trip, deflated, base64url. It never reaches the server.
+  // The list is in the link after "#v1.": ARCHITECTURE.md › Share links, deflated, base64url. It never reaches the server.
   // Text goes in with textContent only: a link can say anything.
+  // A different link pasted into this tab only changes the part after "#", which doesn't reload the page.
+  addEventListener("hashchange", () => location.reload());
   // No list at all (just /pouches/trip): this page has nothing to show, so go to Pouches' own page.
   if (!location.hash) location.replace("./");
   const main = document.querySelector("main");
