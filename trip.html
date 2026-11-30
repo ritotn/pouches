@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <!-- Link previews can't see the list (it's after the #), so they show the app. -->
 <meta property="og:title" content="A Pouches packing list">
-<meta property="og:image" content="https://ritotanaka.com/pouches/icon.png">
+<meta property="og:image" content="https://pouches.ritotanaka.com/icon.png">
 <link rel="icon" href="icon.png">
 <style>
   :root { color-scheme: light dark; }
@@ -47,7 +47,7 @@
   // Text goes in with textContent only: a link can say anything.
   // A different link pasted into this tab only changes the part after "#", which doesn't reload the page.
   addEventListener("hashchange", () => location.reload());
-  // No list at all (just /pouches/trip): this page has nothing to show, so go to Pouches' own page.
+  // No list at all (just /trip): this page has nothing to show, so go to Pouches' own page.
   if (!location.hash) location.replace("./");
   const main = document.querySelector("main");
   const add = (tag, text, parent = main) => parent.appendChild(Object.assign(document.createElement(tag), { textContent: text }));
