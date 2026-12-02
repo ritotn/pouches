@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pouches</title>
-<!-- Shared lists are private to whoever has the link: keep them out of search. -->
 <meta name="robots" content="noindex">
-<!-- Link previews can't see the list (it's after the #), so they show the app. -->
+<meta name="apple-itunes-app" content="app-id=6840118569">
 <meta property="og:title" content="A Pouches packing list">
 <meta property="og:image" content="https://pouches.ritotanaka.com/icon.png">
 <link rel="icon" href="icon.png">
@@ -14,13 +13,10 @@
   :root { color-scheme: light dark; }
   body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 34em; margin: 3em auto; padding: 0 1.25em; }
   @supports (-webkit-touch-callout: none) { body { font: -apple-system-body; font-family: system-ui, sans-serif; line-height: 1.5; } }
-  /* Accent as on the support page; secondary text close to Apple's, but passing WCAG AA (4.5:1) in both modes. */
   :root { --accent: light-dark(#C94A26, #FF7A50); --secondary: light-dark(#6E6E73, #98989D); }
   a { color: var(--accent); }
-  /* Section headers as in the app: a step above the items, not chapter titles. */
   h2 { font-size: 1.1em; margin: 1.5em 0 0.25em; }
   ul { list-style: none; padding: 0; margin-top: 0; }
-  /* Items as in the app: a circle to tap, checked off in this browser only. Whole row is the tap target. */
   label { display: flex; gap: 0.6em; align-items: baseline; padding: 0.3em 0; cursor: pointer; }
   input { appearance: none; flex: none; width: 1.2em; height: 1.2em; margin: 0; translate: 0 0.2em;
           border: 1.5px solid var(--secondary); border-radius: 50%; }
@@ -32,7 +28,6 @@
   label:has(:checked) { color: var(--secondary); }
   footer { margin-top: 3em; color: var(--secondary); }
   main { position: relative; }
-  /* The code-block copy button: top right, icon only (its name for VoiceOver is aria-label), 44 pt to tap. */
   .copy { position: absolute; top: 0; right: 0; width: 44px; height: 44px; display: grid; place-items: center;
           color: var(--secondary); background: none; border: none; border-radius: 8px; cursor: pointer; }
   .copy:hover { color: CanvasText; background: light-dark(#0000000d, #ffffff14); }
@@ -41,13 +36,10 @@
 </head>
 <body>
 <main></main>
-<footer><p>Shared from <a href="./">Pouches</a>, a packing list app for iPhone.</p></footer>
+<footer><p>Shared from <a href="./">Pouches</a>, a packing list app for iPhone. <a href="https://apps.apple.com/app/id6840118569">Get it on the App Store</a>.</p></footer>
 <script type="module">
-  // The list is in the link after "#v1.": compact JSON, raw DEFLATE, base64url. It never reaches the server.
-  // Text goes in with textContent only: a link can say anything.
-  // A different link pasted into this tab only changes the part after "#", which doesn't reload the page.
+  // Untrusted: text goes in with textContent only.
   addEventListener("hashchange", () => location.reload());
-  // No list at all (just /trip): this page has nothing to show, so go to Pouches' own page.
   if (!location.hash) location.replace("./");
   const main = document.querySelector("main");
   const add = (tag, text, parent = main) => parent.appendChild(Object.assign(document.createElement(tag), { textContent: text }));
@@ -66,7 +58,6 @@
     const length = trip.days === 1 ? "1 day" : `${trip.days} days`;
     add("p", `${when} · ${length}`);
 
-    // Copies the list as text, in the same shape as the app's Share, so it pastes into Notes or back into Pouches.
     const items = trip.sections.flatMap(section => section.items.map(item => ({ ...item, section: section.name })));
     const line = item => `- ${item.name}${item.amount > 1 ? ` ×${item.amount}` : ""}`;
     const groups = [...trip.sections.map(section => [section.name, items.filter(item => item.section === section.name && item.used !== false)]),
@@ -78,7 +69,7 @@
     const copy = add("button", "");
     copy.className = "copy";
     copy.setAttribute("aria-label", "Copy list");
-    copy.innerHTML = copyIcon;  // Fixed markup, not from the link.
+    copy.innerHTML = copyIcon;
     copy.addEventListener("click", async () => {
       await navigator.clipboard.writeText(text);
       copy.innerHTML = icon('<path d="M3 8.5l3 3 7-7"/>');
@@ -86,8 +77,6 @@
       setTimeout(() => { copy.innerHTML = copyIcon; copy.setAttribute("aria-label", "Copy list"); }, 2000);
     });
 
-    // Checked items, by position in the list, saved in this browser only, per link. Storage can be off or full:
-    // checking still works, it just isn't remembered.
     const key = `pouches-checked:${hash}`;
     let checked;
     try { checked = new Set(JSON.parse(localStorage.getItem(key) ?? "[]")); } catch { checked = new Set(); }
@@ -105,7 +94,6 @@
         });
         const name = item.name + (item.amount > 1 ? ` ×${item.amount}` : "");
         if (item.used === false) {
-          // Struck through as in the app; strikethrough isn't announced, so VoiceOver gets the words.
           const span = add("span", "", label);
           add("s", name, span);
           add("span", ", didn’t use", span).className = "spoken";

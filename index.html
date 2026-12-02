@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pouches</title>
-<meta name="description" content="Help and privacy for Pouches, a packing list that gets better with every trip.">
+<title>Pouches: Travel Packing List</title>
+<meta name="description" content="Pouches is a packing list app for iPhone that gets better with every trip.">
 <meta property="og:title" content="Pouches">
 <meta property="og:description" content="A packing list that gets better with every trip.">
 <meta property="og:image" content="https://pouches.ritotanaka.com/icon.png">
-<!-- Safari's own banner to get or open the app. Add on launch day, with the app's ID: -->
-<!-- <meta name="apple-itunes-app" content="app-id=6840118569"> -->
+<meta name="apple-itunes-app" content="app-id=6840118569">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
   :root { color-scheme: light dark; }
   body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 34em; margin: 3em auto; padding: 0 1.25em; }
-  /* iPhone and iPad only: text follows the Text Size setting. (On a Mac this keyword is 13 px, too small.) */
+  /* iOS only: follow the Text Size setting. */
   @supports (-webkit-touch-callout: none) { body { font: -apple-system-body; font-family: system-ui, sans-serif; line-height: 1.5; } }
-  /* The app's coral, in its higher-contrast shade on white, so links pass WCAG AA (4.5:1) in both modes. */
   a { color: light-dark(#C94A26, #FF7A50); }
   .icon { width: 96px; height: 96px; border-radius: 22.5%; }
+  .shot { display: block; width: min(20em, 100%); height: auto; aspect-ratio: 1320 / 1900; object-fit: cover; object-position: top;
+          border-radius: 2.4em 2.4em 0 0; margin: 2em 0; mask-image: linear-gradient(#000 70%, transparent); }
 </style>
 </head>
 <body>
@@ -30,9 +30,21 @@
 </picture>
 <h1>Pouches</h1>
 <p>A packing list that gets better with every trip.</p>
-<!-- Launch day, with the app's ID: <p><a href="https://apps.apple.com/app/id6840118569">Get Pouches on the App Store</a>, free for iPhone.</p> -->
+<p><a href="https://apps.apple.com/app/id6840118569">Get Pouches on the App Store</a>, free for iPhone.</p>
 
-<!-- The App Store's support and privacy links point at #support and #privacy: keep those ids. -->
+<picture>
+  <source srcset="screenshots/trip-dark.jpg" media="(prefers-color-scheme: dark)">
+  <img class="shot" src="screenshots/trip.jpg" alt="A trip in Pouches: items in a section for each bag, one marked Unused last trip" width="720" height="1564">
+</picture>
+
+<h2 id="privacy">Privacy</h2>
+<p>Pouches has no ads and doesn’t collect or share any data.</p>
+<p>Your trips are stored on your device and, if iCloud is on, in your iCloud account.</p>
+<p>They stay until you delete them, in the app or in your iCloud settings.</p>
+
+<h2 id="accessibility">Accessibility</h2>
+<p>On a trip, the VoiceOver rotor’s Not Packed jumps between what’s left to pack. Swipe up or down on an item to change its amount, and use the Move Up and Move Down actions to reorder it.</p>
+
 <h2 id="support">Support</h2>
 <p>Questions, problems, or ideas? Email <a href="mailto:pouchesapp@gmail.com">pouchesapp@gmail.com</a></p>
 
@@ -56,15 +68,6 @@
 
 <h3>I deleted a trip by mistake.</h3>
 <p>It’s safe in Recently Deleted, the last row of the Trips list, for 30 days. Open it and tap Recover.</p>
-
-<h2 id="accessibility">Accessibility</h2>
-<p>On a trip, the VoiceOver rotor’s Not Packed jumps between what’s left to pack.</p>
-<p>If something doesn’t work with VoiceOver, Voice Control, or any other accessibility feature, please email <a href="mailto:pouchesapp@gmail.com">pouchesapp@gmail.com</a>.</p>
-
-<h2 id="privacy">Privacy Policy</h2>
-<p>Pouches has no ads and doesn’t collect or share any data.</p>
-<p>Your trips are stored on your device and, if iCloud is on, in your iCloud account.</p>
-<p>They stay until you delete them, in the app or in your iCloud settings.</p>
 </main>
 </body>
 </html>
